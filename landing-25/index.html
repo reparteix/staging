@@ -128,25 +128,38 @@
     .menu-toggle { background: transparent; color: var(--brand); cursor: pointer; gap: .5rem; }
     .button { background: var(--brand); color: var(--white); }
     .button:hover { color: var(--white); background: var(--brand-strong); }
+    .hero-field { background: var(--brand-strong); color: var(--white); --focus: var(--white); }
     .hero { display: grid; align-items: center; gap: clamp(2rem, 6vw, 5.25rem); padding-block: clamp(2rem, 7vw, 6.75rem); }
-    .hero p { margin-block-start: 1rem; color: var(--muted); font-size: clamp(1rem, 1.9vw, 1.2rem); max-inline-size: 43ch; }
+    .hero p { margin-block-start: 1rem; color: var(--brand-wash); font-size: clamp(1rem, 1.9vw, 1.2rem); max-inline-size: 43ch; }
     .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.25rem; margin-block-start: 1.15rem; }
     .actions a:not(.button) { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
-    .ledger { min-inline-size: 0; padding: clamp(1rem, 4vw, 2.2rem); background: var(--white); border: 1px solid var(--line); border-radius: .9rem; }
-    .ledger figcaption { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: .2rem .75rem; padding-block-end: .9rem; }
-    .ledger figcaption strong { font-family: var(--display); font-size: 1.45rem; }
-    .ledger figcaption span, .ledger small { color: var(--muted); }
-    .ledger dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; padding-block: .7rem; border-block-start: 1px solid var(--line); }
-    .ledger small { display: block; }
-    .ledger dd { color: var(--brand-strong); font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .ledger-result { margin-block-start: .45rem; padding: .8rem 1rem; border-radius: .45rem; background: var(--brand-wash); }
+    .hero .button { background: var(--white); border-color: var(--white); color: var(--brand-strong); }
+    .hero .button:hover { background: var(--brand-wash); }
+    .hero .actions a:not(.button) { color: var(--white); }
+    .hero-preview {
+      position: relative; margin-inline: auto; inline-size: min(100%, 23rem);
+      padding: clamp(1rem, 4vw, 2rem); isolation: isolate;
+    }
+    .hero-preview::before {
+      content: ""; position: absolute; z-index: -1; inset: .15rem 1rem 1.7rem;
+      border-radius: 48% 52% 38% 62%; background: var(--brand); transform: rotate(-9deg);
+    }
+    .hero-preview img {
+      display: block; inline-size: 100%; block-size: auto; border-radius: .9rem;
+      box-shadow: 0 18px 36px rgb(16 13 54 / .42);
+    }
+    .hero-preview figcaption {
+      margin-block-start: .9rem; color: var(--brand-wash); text-align: center; font-size: .875rem;
+    }
+    .hero-preview figcaption strong { color: var(--white); }
 
     .section { padding-block: var(--section); border-block-start: 1px solid var(--line); }
     .on-white { background: var(--white); }
-    .steps { display: grid; gap: 1.3rem; padding: 0; margin-block-start: 1.8rem; }
+    .steps { display: grid; gap: 2rem; padding: 0; margin-block-start: 2rem; }
     .steps li::marker { font-size: 0; }
-    .steps li { border-block-start: 1px solid var(--line); padding-block-start: .85rem; }
-    .step-number { display: inline-block; margin-block-end: .45rem; color: var(--brand); font-weight: 750; font-variant-numeric: tabular-nums; }
+    .steps li { display: grid; align-content: start; min-inline-size: 0; border-block-start: 1px solid var(--line); padding-block-start: .85rem; }
+    .step-number { margin-block-end: .4rem; color: var(--brand); font: 700 1.45rem/1.2 var(--display); }
+    .step-shot { display: block; inline-size: 100%; block-size: auto; margin-block-start: 1rem; border: 1px solid var(--line); border-radius: .75rem; }
     .steps p, .feature p { color: var(--muted); margin-block-start: .4rem; }
     .split { display: grid; gap: 1.4rem; }
     .split > div > p { margin-block-start: .8rem; color: var(--muted); }
@@ -182,7 +195,6 @@
     @media (max-width: 23rem) {
       .hero { padding-block-start: 1.6rem; }
       .hero h1 { max-inline-size: 100%; }
-      .ledger dl > div { flex-wrap: wrap; }
     }
   </style>
 </head>
@@ -206,32 +218,45 @@
   </header>
 
   <main id="contingut" tabindex="-1">
-    <div class="wrap hero">
-      <div>
-        <h1>Reparteix les despeses del grup, sense crear cap compte</h1>
-        <p>Apunta qui ha pagat i mira qui deu a qui. Les dades es guarden al teu dispositiu.</p>
-        <div class="actions">
-          <a class="button" href="https://app.reparteix.cat/">Obrir l’app</a>
-          <a href="#com-funciona">Veure com funciona</a>
+    <div class="hero-field">
+      <div class="wrap hero">
+        <div>
+          <h1>Reparteix les despeses del grup, sense crear cap compte</h1>
+          <p>Apunta qui ha pagat i mira qui deu a qui. Les dades es guarden al teu dispositiu.</p>
+          <div class="actions">
+            <a class="button" href="https://app.reparteix.cat/">Obrir l’app</a>
+            <a href="#com-funciona">Veure com funciona</a>
+          </div>
         </div>
+        <figure class="hero-preview">
+          <img src="assets/roma-despeses.jpg" width="585" height="590" alt="Pantalla del grup Viatge a Roma: l’Anna ha pagat 48 € de pizza per a quatre persones." fetchpriority="high" />
+          <figcaption><strong>Viatge a Roma</strong> · Exemple amb dades fictícies</figcaption>
+        </figure>
       </div>
-      <figure class="ledger">
-        <figcaption><strong>Viatge a Roma</strong><span>Exemple · 4 persones</span></figcaption>
-        <dl>
-          <div><dt>Pizza <small>Pagada per l’Anna</small></dt><dd>48,00&nbsp;€</dd></div>
-          <div><dt>Part de cadascú</dt><dd>12,00&nbsp;€</dd></div>
-        </dl>
-        <div class="ledger-result"><strong>Qui deu a qui?</strong><br />En Marc, la Júlia i en Pol deuen 12&nbsp;€ cadascun a l’Anna.</div>
-      </figure>
     </div>
 
     <section class="section on-white" id="com-funciona" tabindex="-1" aria-labelledby="funcionalitats">
       <div class="wrap">
         <h2 id="funcionalitats" tabindex="-1">De la despesa al saldo</h2>
         <ol class="steps">
-          <li><span class="step-number" aria-hidden="true">01</span><h3>Crea un grup</h3><p>Posa-li un nom, tria la moneda i afegeix-hi les persones que hi participen.</p></li>
-          <li><span class="step-number" aria-hidden="true">02</span><h3>Apunta les despeses</h3><p>Indica qui ha pagat i entre qui es reparteix cada despesa. Pots triar parts iguals o proporcionals i adjuntar-hi el rebut.</p></li>
-          <li><span class="step-number" aria-hidden="true">03</span><h3>Mira qui deu a qui</h3><p>Consulta els pagaments que suggereix l’app. Pots compartir el recordatori i anotar els pagaments que ja heu fet.</p></li>
+          <li>
+            <span class="step-number" aria-hidden="true">01</span>
+            <h3>L’Anna paga 48 €</h3>
+            <p>Al grup del viatge, apunta la pizza i indica qui hi participa.</p>
+            <img class="step-shot" src="assets/roma-despeses.jpg" width="585" height="590" alt="" loading="lazy" decoding="async" />
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">02</span>
+            <h3>El grup ho reparteix</h3>
+            <p>Són quatre: a parts iguals, a cadascú li toquen 12 €.</p>
+            <img class="step-shot" src="assets/roma-balancos.jpg" width="585" height="620" alt="Balanç del grup: l’Anna té 36 € a favor i cadascuna de les altres tres persones deu 12 €." loading="lazy" decoding="async" />
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">03</span>
+            <h3>Es veu qui deu a qui</h3>
+            <p>En Marc, la Júlia i en Pol deuen 12 € cadascun a l’Anna.</p>
+            <img class="step-shot" src="assets/roma-liquidacio.jpg" width="537" height="378" alt="Primer pagament suggerit: en Marc hauria de pagar 12 € a l’Anna, amb opcions per compartir el recordatori o marcar-lo com a pagat." loading="lazy" decoding="async" />
+          </li>
         </ol>
       </div>
     </section>
