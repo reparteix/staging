@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f6f0" />
+  <title>Reparteix · Despeses de grup sense compte</title>
+  <meta name="description" content="Apunta qui ha pagat i mira qui deu a qui. Reparteix desa les despeses al teu dispositiu, sense crear cap compte." />
+  <link rel="canonical" href="https://reparteix.cat/" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://reparteix.cat/" />
+  <meta property="og:site_name" content="Reparteix" />
+  <meta property="og:locale" content="ca_ES" />
+  <meta property="og:title" content="Reparteix · Despeses de grup sense compte" />
+  <meta property="og:description" content="Apunta qui ha pagat i mira qui deu a qui. Reparteix desa les despeses al teu dispositiu, sense crear cap compte." />
+  <meta property="og:image" content="https://reparteix.cat/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Reparteix. Despeses de grup sense compte." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Reparteix · Despeses de grup sense compte" />
+  <meta name="twitter:description" content="Apunta qui ha pagat i mira qui deu a qui. Reparteix desa les despeses al teu dispositiu, sense crear cap compte." />
+  <meta name="twitter:image" content="https://reparteix.cat/og-image.png" />
+  <meta name="twitter:image:alt" content="Reparteix. Despeses de grup sense compte." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Reparteix",
+    "url": "https://app.reparteix.cat/",
+    "description": "Apunta qui ha pagat i mira qui deu a qui. Reparteix desa les despeses al teu dispositiu, sense crear cap compte.",
+    "applicationCategory": "FinanceApplication",
+    "inLanguage": "ca",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "isAccessibleForFree": true
+  }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "És gratuït?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Pots fer servir l’app gratuïtament i sense registrar-t’hi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puc instal·lar l’app al mòbil?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. En un navegador compatible, fes servir l’opció d’instal·lar l’app o d’afegir-la a la pantalla d’inici. No cal passar per cap botiga d’aplicacions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Què passa si esborro les dades del navegador?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pots perdre els grups desats en aquell navegador. Si has guardat una còpia del grup en un fitxer JSON, el pots importar de nou."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "L’app fa les transferències?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Et suggereix qui ha de pagar a qui. Feu els pagaments pel vostre compte i anoteu-los a l’app."
+      }
+    }
+  ]
+}
+  </script>
+  <script async src="https://analytics.umami.is/script.js" data-website-id="7a1f6d28-7591-4751-a259-163caea1bfe4"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f6f0;
+      --white: #fff;
+      --ink: #1d203b;
+      --muted: #545970;
+      --brand: #383390;
+      --brand-strong: #28236d;
+      --brand-wash: #efedff;
+      --line: #cecce0;
+      --focus: #383390;
+      --page: 70rem;
+      --gutter: clamp(1rem, 3.5vw, 2rem);
+      --section: clamp(3rem, 8vw, 7rem);
+      --text: system-ui, sans-serif;
+      --display: Georgia, "Times New Roman", serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-block-start: var(--nav-offset, 1rem); }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.6 var(--text); }
+    ::selection { background: var(--brand-wash); color: var(--brand-strong); }
+    a { color: var(--brand); text-underline-offset: .2em; }
+    a:hover { color: var(--brand-strong); text-decoration-thickness: .14em; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+    button { font: inherit; }
+    h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; }
+    h1, h2 { font-family: var(--display); font-weight: 700; line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; }
+    h1 { font-size: clamp(2.2rem, 5.65vw, 4.65rem); max-inline-size: 15ch; }
+    h2 { font-size: clamp(1.95rem, 4.25vw, 3.6rem); max-inline-size: 22ch; }
+    h3 { font-size: 1.125rem; line-height: 1.3; }
+    p { max-inline-size: 68ch; }
+    [tabindex="-1"]:focus-visible { outline-offset: -3px; }
+
+    .wrap { inline-size: min(100%, var(--page)); margin-inline: auto; padding-inline: var(--gutter); }
+    .skip { position: absolute; z-index: 20; inset: .5rem auto auto 1rem; padding: .65rem 1rem; background: var(--white); }
+    .skip:not(:focus) { clip-path: inset(50%); }
+    .site-header { background: var(--paper); border-block-end: 1px solid var(--line); }
+    .bar { min-block-size: 4rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; }
+    .brand { display: inline-flex; gap: .6rem; align-items: center; min-block-size: 2.75rem; color: var(--ink); text-decoration: none; font-weight: 750; }
+    .brand img { display: block; flex: none; }
+    .links { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem 1.2rem; }
+    .links a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+    .bar .links a:not(.button) { color: var(--ink); text-decoration: none; }
+    .bar .links a:not(.button):hover { text-decoration: underline; }
+    .links[hidden], .menu-toggle[hidden] { display: none; }
+    .menu-toggle, .button { display: inline-flex; align-items: center; justify-content: center; min-block-size: 2.75rem; padding: .55rem .95rem; border-radius: .45rem; border: 1px solid var(--brand); font-weight: 700; text-decoration: none; }
+    .menu-toggle { background: transparent; color: var(--brand); cursor: pointer; gap: .5rem; }
+    .button { background: var(--brand); color: var(--white); }
+    .button:hover { color: var(--white); background: var(--brand-strong); }
+    .hero { display: grid; align-items: center; gap: clamp(2rem, 6vw, 5.25rem); padding-block: clamp(2rem, 7vw, 6.75rem); }
+    .hero p { margin-block-start: 1rem; color: var(--muted); font-size: clamp(1rem, 1.9vw, 1.2rem); max-inline-size: 43ch; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.25rem; margin-block-start: 1.15rem; }
+    .actions a:not(.button) { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+    .ledger { min-inline-size: 0; padding: clamp(1rem, 4vw, 2.2rem); background: var(--white); border: 1px solid var(--line); border-radius: .9rem; }
+    .ledger figcaption { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: .2rem .75rem; padding-block-end: .9rem; }
+    .ledger figcaption strong { font-family: var(--display); font-size: 1.45rem; }
+    .ledger figcaption span, .ledger small { color: var(--muted); }
+    .ledger dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; padding-block: .7rem; border-block-start: 1px solid var(--line); }
+    .ledger small { display: block; }
+    .ledger dd { color: var(--brand-strong); font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .ledger-result { margin-block-start: .45rem; padding: .8rem 1rem; border-radius: .45rem; background: var(--brand-wash); }
+
+    .section { padding-block: var(--section); border-block-start: 1px solid var(--line); }
+    .on-white { background: var(--white); }
+    .steps { display: grid; gap: 1.3rem; padding: 0; margin-block-start: 1.8rem; }
+    .steps li::marker { font-size: 0; }
+    .steps li { border-block-start: 1px solid var(--line); padding-block-start: .85rem; }
+    .step-number { display: inline-block; margin-block-end: .45rem; color: var(--brand); font-weight: 750; font-variant-numeric: tabular-nums; }
+    .steps p, .feature p { color: var(--muted); margin-block-start: .4rem; }
+    .split { display: grid; gap: 1.4rem; }
+    .split > div > p { margin-block-start: .8rem; color: var(--muted); }
+    .feature { border-block-start: 1px solid var(--line); padding-block: .95rem; }
+    .faq details { border-block-start: 1px solid var(--line); }
+    .faq details:last-child { border-block-end: 1px solid var(--line); }
+    .faq summary { cursor: pointer; padding: .8rem .35rem; min-block-size: 2.75rem; font-weight: 700; }
+    .faq summary::marker { color: var(--brand); }
+    .faq details p { padding: .1rem .35rem 1rem; color: var(--muted); }
+    .finish { background: var(--brand-wash); }
+    .finish .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; }
+    .finish .actions { margin: 0; }
+    .footer { padding-block: 2rem; border-block-start: 1px solid var(--line); }
+    .footer .wrap { display: grid; gap: .55rem; }
+    .footer p { color: var(--muted); }
+    .footer .links a { overflow-wrap: anywhere; }
+
+    @media (min-width: 46rem) {
+      .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; }
+      .split { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 5rem); }
+    }
+    @media (min-width: 52rem) {
+      .site-header[data-enhanced] { position: sticky; inset-block-start: 0; z-index: 5; }
+      .hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+    }
+    @media (max-width: 51.999rem) {
+      .bar { padding-block: .25rem; }
+      .bar .links { flex-basis: 100%; }
+      .bar .links a { padding-inline: .3rem; }
+      .bar .links .button { padding-inline: .75rem; }
+      .site-header[data-enhanced] .links { padding-block: .2rem .5rem; }
+    }
+    @media (max-width: 23rem) {
+      .hero { padding-block-start: 1.6rem; }
+      .hero h1 { max-inline-size: 100%; }
+      .ledger dl > div { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contingut">Ves al contingut</a>
+  <header class="site-header" id="inici">
+    <nav class="wrap bar" aria-label="Navegació principal">
+      <a class="brand" href="./"><img src="favicon.svg" alt="" width="32" height="32" />Reparteix</a>
+      <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        Menú
+      </button>
+      <div class="links" id="menu">
+        <a href="#com-funciona">Com funciona</a>
+        <a href="#avantatges">Dades i sincronització</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacte">Contacte</a>
+        <a class="button" href="https://app.reparteix.cat/">Obrir l’app</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contingut" tabindex="-1">
+    <div class="wrap hero">
+      <div>
+        <h1>Reparteix les despeses del grup, sense crear cap compte</h1>
+        <p>Apunta qui ha pagat i mira qui deu a qui. Les dades es guarden al teu dispositiu.</p>
+        <div class="actions">
+          <a class="button" href="https://app.reparteix.cat/">Obrir l’app</a>
+          <a href="#com-funciona">Veure com funciona</a>
+        </div>
+      </div>
+      <figure class="ledger">
+        <figcaption><strong>Viatge a Roma</strong><span>Exemple · 4 persones</span></figcaption>
+        <dl>
+          <div><dt>Pizza <small>Pagada per l’Anna</small></dt><dd>48,00&nbsp;€</dd></div>
+          <div><dt>Part de cadascú</dt><dd>12,00&nbsp;€</dd></div>
+        </dl>
+        <div class="ledger-result"><strong>Qui deu a qui?</strong><br />En Marc, la Júlia i en Pol deuen 12&nbsp;€ cadascun a l’Anna.</div>
+      </figure>
+    </div>
+
+    <section class="section on-white" id="com-funciona" tabindex="-1" aria-labelledby="funcionalitats">
+      <div class="wrap">
+        <h2 id="funcionalitats" tabindex="-1">De la despesa al saldo</h2>
+        <ol class="steps">
+          <li><span class="step-number" aria-hidden="true">01</span><h3>Crea un grup</h3><p>Posa-li un nom, tria la moneda i afegeix-hi les persones que hi participen.</p></li>
+          <li><span class="step-number" aria-hidden="true">02</span><h3>Apunta les despeses</h3><p>Indica qui ha pagat i entre qui es reparteix cada despesa. Pots triar parts iguals o proporcionals i adjuntar-hi el rebut.</p></li>
+          <li><span class="step-number" aria-hidden="true">03</span><h3>Mira qui deu a qui</h3><p>Consulta els pagaments que suggereix l’app. Pots compartir el recordatori i anotar els pagaments que ja heu fet.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="avantatges" tabindex="-1" aria-labelledby="titol-dades">
+      <div class="wrap split">
+        <div>
+          <h2 id="titol-dades">Les despeses es desen al navegador</h2>
+          <p>Un cop has obert l’app amb connexió, pots seguir apuntant despeses sense internet.</p>
+        </div>
+        <div>
+          <div class="feature"><h3>Continua el grup en un altre dispositiu</h3><p>Amb els dos dispositius connectats a internet, obre una sessió privada i xifrada amb la contrasenya del grup. Comparteix l’enllaç temporal o escaneja el QR. No és una sincronització permanent.</p></div>
+          <div class="feature"><h3>Desa una còpia del grup</h3><p>Exporta el grup a un fitxer JSON. Guarda’l fora del navegador i importa’l més endavant, al mateix dispositiu o a un altre.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section on-white" id="faq" tabindex="-1" aria-labelledby="titol-faq">
+      <div class="wrap split">
+        <div><h2 id="titol-faq">Preguntes freqüents</h2></div>
+        <div class="faq">
+          <details><summary>És gratuït?</summary><p>Sí. Pots fer servir l’app gratuïtament i sense registrar-t’hi.</p></details>
+          <details><summary>Puc instal·lar l’app al mòbil?</summary><p>Sí. En un navegador compatible, fes servir l’opció d’instal·lar l’app o d’afegir-la a la pantalla d’inici. No cal passar per cap botiga d’aplicacions.</p></details>
+          <details><summary>Què passa si esborro les dades del navegador?</summary><p>Pots perdre els grups desats en aquell navegador. Si has guardat una còpia del grup en un fitxer JSON, el pots importar de nou.</p></details>
+          <details><summary>L’app fa les transferències?</summary><p>No. Et suggereix qui ha de pagar a qui. Feu els pagaments pel vostre compte i anoteu-los a l’app.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section finish" aria-labelledby="titol-obrir">
+      <div class="wrap">
+        <h2 id="titol-obrir">Crea el teu primer grup</h2>
+        <div class="actions">
+          <a class="button" href="https://app.reparteix.cat/">Obrir l’app</a>
+          <a href="https://github.com/reparteix/reparteix">Veure el codi</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacte" tabindex="-1">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="favicon.svg" alt="" width="32" height="32" />Reparteix</a>
+      <p>Has trobat un error o tens una proposta? Escriu a <a href="mailto:hola@reparteix.cat">hola@reparteix.cat</a>.</p>
+      <nav class="links" aria-label="Enllaços del projecte">
+        <a href="https://github.com/reparteix/reparteix">Codi de l’app</a>
+        <a href="https://github.com/reparteix/landing">Codi de la landing</a>
+      </nav>
+      <p>Aquesta pàgina utilitza <a href="https://umami.is/">Umami</a> per mesurar les visites. Les despeses es gestionen a l’app, fora d’aquesta pàgina.</p>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.querySelector('.site-header');
+    const toggle = document.querySelector('.menu-toggle');
+    const menu = document.getElementById('menu');
+    const desktop = matchMedia('(min-width: 52rem)');
+
+    function setMenu(open) {
+      menu.hidden = !desktop.matches && !open;
+      toggle.setAttribute('aria-expanded', String(!desktop.matches && open));
+    }
+
+    function syncLayout() {
+      const wasToggle = document.activeElement === toggle;
+      const wasInside = menu.contains(document.activeElement);
+      toggle.hidden = desktop.matches;
+      setMenu(false);
+      if (desktop.matches && wasToggle) menu.querySelector('a').focus();
+      if (!desktop.matches && wasInside) toggle.focus();
+    }
+
+    header.dataset.enhanced = '';
+    syncLayout();
+    desktop.addEventListener('change', syncLayout);
+
+    new ResizeObserver(() => {
+      const gap = desktop.matches ? header.offsetHeight + 16 : 16;
+      document.documentElement.style.setProperty('--nav-offset', gap + 'px');
+    }).observe(header);
+
+    toggle.addEventListener('click', () => setMenu(menu.hidden));
+    header.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        event.preventDefault();
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+    menu.addEventListener('click', (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || desktop.matches || event.defaultPrevented || event.metaKey ||
+          event.ctrlKey || event.shiftKey || event.altKey) return;
+      setMenu(false);
+      const target = document.getElementById(link.hash.slice(1));
+      if (target) target.focus({ preventScroll: true });
+    });
+  </script>
+</body>
+</html>
