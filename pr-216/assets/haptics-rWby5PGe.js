@@ -1,1 +1,0 @@
-var e=`reparteix-settlement-haptics`;function t(){try{return localStorage.getItem(e)!==`off`}catch{return!1}}function n(t){try{return localStorage.setItem(e,t?`on`:`off`),!0}catch{return!1}}function r(){if(typeof navigator.vibrate==`function`&&t())try{navigator.vibrate(25)}catch{}}export{t as n,r,n as t};
